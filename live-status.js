@@ -94,6 +94,12 @@
     }
   }
 
+  // Free hosts that sleep when idle (data-wake): one quiet request now, so the site is awake
+  // by the time someone taps. These links never switch to a demo.
+  document.querySelectorAll('[data-wake]').forEach(function (el) {
+    try { fetch(el.getAttribute('data-wake'), { mode: 'no-cors', cache: 'no-store', credentials: 'omit' }).catch(function () {}) } catch (e) {}
+  })
+
   var mains = document.querySelectorAll('.links__main[data-live-check]')
   if (!mains.length) return
 
